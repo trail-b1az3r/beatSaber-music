@@ -9,7 +9,6 @@
 #include "UnityEngine/GameObject.hpp"
 #include "UnityEngine/Transform.hpp"
 #include "UnityEngine/UI/Button.hpp"
-#include "bsml/shared/BSML-Lite.hpp"
 
 using namespace bsmusic;
 using namespace GlobalNamespace;

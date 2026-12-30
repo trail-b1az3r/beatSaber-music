@@ -3,8 +3,6 @@
 #include "tracker.hpp"
 #include "ui.hpp"
 
-#include "bsml/shared/BSML.hpp"
-#include "scotland2/shared/loader.hpp"
 
 #define MOD_EXPORT extern "C" __attribute__((visibility("default")))
 
