@@ -25,17 +25,22 @@ jobs:
         include:
           - game: 1.40.8
             ndk: 27.2.12479018
+            qpm: v1.5.2/qpm-linux-x64.zip
           - game: 1.45.3
             ndk: 29.0.14206865
+            qpm: v1.5.2/qpm-linux-x64.zip
+          - game: 1.47.0
+            ndk: 30.0.16248370
+            qpm: v2.0.0/qpm2-linux-x64.zip
     steps:
       - uses: actions/checkout@v4
       - name: Install Ninja and QPM
         run: |
           sudo apt-get update && sudo apt-get install -y ninja-build
-          curl -fsSL -o qpm.zip https://github.com/QuestPackageManager/QPM.CLI/releases/download/v1.5.2/qpm-linux-x64.zip
+          curl -fsSL -o qpm.zip https://github.com/QuestPackageManager/QPM.CLI/releases/download/${{ matrix.qpm }}
           unzip -q qpm.zip -d "$RUNNER_TEMP/qpm"
           rm qpm.zip
-          chmod +x "$RUNNER_TEMP/qpm/qpm"
+          chmod +x "$RUNNER_TEMP"/qpm/qpm*
           echo "$RUNNER_TEMP/qpm" >> "$GITHUB_PATH"
       - name: Install the NDK
         run: |

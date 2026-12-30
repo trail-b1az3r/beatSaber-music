@@ -8,8 +8,6 @@
 #include "UnityEngine/GameObject.hpp"
 #include "UnityEngine/Transform.hpp"
 #include "UnityEngine/UI/Button.hpp"
-#include "bsml/shared/BSML-Lite.hpp"
-#include "bsml/shared/BSML.hpp"
 
 #include <array>
 

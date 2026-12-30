@@ -1,4 +1,4 @@
-# Shared by both targets. Each target's folder holds the files QPM generates for its game version.
+# Shared by all targets. Each target's folder holds the files QPM generates for its game version.
 set(ROOT ${CMAKE_CURRENT_LIST_DIR}/..)
 
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -22,7 +22,13 @@ target_include_directories(${COMPILE_ID} PRIVATE ${ROOT}/include)
 target_compile_definitions(${COMPILE_ID} PRIVATE MOD_ID="BeatSaberMusic" VERSION="${MOD_VERSION}" ${GAME_DEFINE})
 target_link_libraries(${COMPILE_ID} PRIVATE bsmusic_core log)
 
-include(${CMAKE_SOURCE_DIR}/extern.cmake)
+# Libraries this mod doesn't use must not become requirements for loading it.
+target_link_options(${COMPILE_ID} PRIVATE -Wl,--as-needed)
+if(EXISTS ${CMAKE_SOURCE_DIR}/qpm2.json)
+    include(${CMAKE_CURRENT_LIST_DIR}/qpm2.cmake)
+else()
+    include(${CMAKE_SOURCE_DIR}/extern.cmake)
+endif()
 
 add_custom_command(TARGET ${COMPILE_ID} POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E make_directory debug

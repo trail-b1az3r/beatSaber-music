@@ -1,6 +1,6 @@
 # BeatSaberMusic
 
-A Quest mod for Beat Saber **1.40.8** and **1.45.3** that finds the songs you finish on Apple Music and opens
+A Quest mod for Beat Saber **1.40.8**, **1.45.3** and **1.47.0** that finds the songs you finish on Apple Music and opens
 them there, so you can play them on your own account and have them count in Replay.
 
 > **It does not count Beat Saber plays automatically.** Apple has no way for a mod to report a play. A song counts
@@ -8,7 +8,7 @@ them there, so you can play them on your own account and have them count in Repl
 
 ## Status
 
-Both versions build, and the song matching is tested. **The mod has not been run on a headset yet**, so these need checking:
+All three versions build, and the song matching is tested. **The mod has not been run on a headset yet**, so these need checking:
 
 - The button's position on the results screen
 - That the Quest browser opens from inside the game, and what the game does while it's open
@@ -16,7 +16,7 @@ Both versions build, and the song matching is tested. **The mod has not been run
 
 ## What you need
 
-- A Quest with modded Beat Saber 1.40.8 or 1.45.3
+- A Quest with modded Beat Saber 1.40.8, 1.45.3 or 1.47.0
 - An Apple Music subscription
 
 You don't need an Apple Developer account or a token.
@@ -53,11 +53,17 @@ Song titles, artists and your country code are sent to Apple's public search. Yo
 
 ## Build
 
-You need [QPM](https://github.com/QuestPackageManager/QPM.CLI), CMake, Ninja and the Android NDK: **r27c** for 1.40.8, **r29** for 1.45.3.
+You need CMake, Ninja, the Android NDK and [QPM](https://github.com/QuestPackageManager/QPM.CLI/releases).
+Beat Saber 1.47.0's libraries use version 2 of QPM, which is a separate program and can be installed alongside version 1.
+
+| Beat Saber | QPM | NDK |
+| --- | --- | --- |
+| 1.40.8 | `qpm` 1.5.2 | r27c |
+| 1.45.3 | `qpm` 1.5.2 | r29 |
+| 1.47.0 | `qpm2` 2.0.0 | r30 |
 
 ```bash
-ANDROID_NDK_HOME=/path/to/android-ndk-r27c scripts/build.sh 1.40.8
-ANDROID_NDK_HOME=/path/to/android-ndk-r29 scripts/build.sh 1.45.3
+ANDROID_NDK_HOME=/path/to/android-ndk-r30 scripts/build.sh 1.47.0
 ```
 
 The song matching and history don't depend on the game, so you can test them on any computer:

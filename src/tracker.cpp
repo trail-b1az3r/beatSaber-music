@@ -4,8 +4,6 @@
 #include "logging.hpp"
 
 #include "UnityEngine/Application.hpp"
-#include "bsml/shared/BSML/MainThreadScheduler.hpp"
-#include "bsml/shared/Helpers/utilities.hpp"
 
 #include <chrono>
 #include <vector>
