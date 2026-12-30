@@ -1,0 +1,18 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Lauriethefish/QuestPatcher.QMod/main/QuestPatcher.QMod/Resources/qmod.schema.json",
+  "_QPVersion": "0.1.1",
+  "name": "BeatSaberMusic",
+  "id": "${mod_id}",
+  "modloader": "Scotland2",
+  "author": "trail-b1az3r",
+  "version": "${version}",
+  "packageId": "com.beatgames.beatsaber",
+  "packageVersion": "1.45.3_30054",
+  "description": "Opens the songs you finish on Apple Music, so you can play them there and have them count in Replay.",
+  "dependencies": [],
+  "modFiles": [],
+  "lateModFiles": ["${binary}"],
+  "libraryFiles": [],
+  "fileCopies": [],
+  "copyExtensions": []
+}

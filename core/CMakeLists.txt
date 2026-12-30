@@ -1,0 +1,17 @@
+cmake_minimum_required(VERSION 3.21)
+project(bsmusic_core CXX)
+
+add_library(bsmusic_core STATIC src/matcher.cpp src/history.cpp)
+target_compile_features(bsmusic_core PUBLIC cxx_std_20)
+target_include_directories(bsmusic_core PUBLIC include)
+target_include_directories(bsmusic_core SYSTEM PRIVATE third_party)
+set_target_properties(bsmusic_core PROPERTIES POSITION_INDEPENDENT_CODE ON)
+
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+    enable_testing()
+    add_executable(core_tests tests/tests.cpp)
+    target_link_libraries(core_tests PRIVATE bsmusic_core)
+    target_compile_options(bsmusic_core PRIVATE -Wall -Wextra -Werror)
+    target_compile_options(core_tests PRIVATE -Wall -Wextra -Werror)
+    add_test(NAME core_tests COMMAND core_tests)
+endif()

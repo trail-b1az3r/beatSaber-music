@@ -1,0 +1,49 @@
+name: Build
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - run: cmake -G Ninja -S core -B build-core
+      - run: cmake --build build-core
+      - run: ctest --test-dir build-core --output-on-failure
+
+  qmod:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - game: 1.40.8
+            ndk: 27.2.12479018
+          - game: 1.45.3
+            ndk: 29.0.14206865
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Ninja and QPM
+        run: |
+          sudo apt-get update && sudo apt-get install -y ninja-build
+          curl -fsSL -o qpm.zip https://github.com/QuestPackageManager/QPM.CLI/releases/download/v1.5.2/qpm-linux-x64.zip
+          unzip -q qpm.zip -d "$RUNNER_TEMP/qpm"
+          rm qpm.zip
+          chmod +x "$RUNNER_TEMP/qpm/qpm"
+          echo "$RUNNER_TEMP/qpm" >> "$GITHUB_PATH"
+      - name: Install the NDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;${{ matrix.ndk }}" > /dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/${{ matrix.ndk }}" >> "$GITHUB_ENV"
+      - run: scripts/build.sh ${{ matrix.game }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BeatSaberMusic-${{ matrix.game }}
+          path: dist/*.qmod
+          if-no-files-found: error
